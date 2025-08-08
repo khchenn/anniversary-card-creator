@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monthiversary Card Creator - Because 30 Days is Forever 💕</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&family=Comic+Neue:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff6b9d, #c44569, #f8b500, #ff9a9e);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .hero-section {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .main-title {
+            font-family: 'Comic Neue', cursive;
+            font-size: 3em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            color: #c44569;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .tiktok-container {
+            margin: 30px auto;
+            text-align: center;
+        }
+        
+        .tiktok-caption {
+            font-family: 'Comic Neue', cursive;
+            font-size: 1.1em;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .card-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+        
+        .card-editor {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .panel-title {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            font-family: 'Comic Neue', cursive;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #ff6b9d;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.3);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        input[type="file"] {
+            padding: 8px;
+            cursor: pointer;
+        }
+        
+        .card-preview {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            min-height: 500px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 30px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        .card-preview::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(1px);
+            z-index: 0;
+        }
+        
+        .card-preview::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            50% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+            100% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+        }
+        
+        .panel-title {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            font-family: 'Comic Neue', cursive;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #ff6b9d;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.3);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .funny-suggestions {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+            border-left: 4px solid #ff6b9d;
+        }
+        
+        .suggestion-btn {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .suggestion-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .card-content {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .card-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5em;
+            color: #c44569;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+        }
+        
+        .card-message {
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+        }
+        
+        .card-signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8em;
+            color: #ff6b9d;
+            text-align: right;
+            margin-top: 40px;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+        }
+        
+        .hearts {
+            font-size: 2em;
+            text-align: center;
+            margin: 20px 0;
+            animation: heartbeat 2s infinite;
+        }
+        
+        @keyframes heartbeat {
+            0%, 50%, 100% { transform: scale(1); }
+            25%, 75% { transform: scale(1.1); }
+        }
+        
+        .download-btn {
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 157, 0.4);
+        }
+        
+        .disclaimer {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: center;
+            font-style: italic;
+            color: #666;
+            border: 2px dashed #ff6b9d;
+        }
+        
+        .fun-facts {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .fun-facts h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-family: 'Comic Neue', cursive;
+        }
+        
+        .fun-facts ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .fun-facts li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+            color: #2c3e50;
+        }
+        
+        .fun-facts li::before {
+            content: '🦎';
+            position: absolute;
+            left: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2em;
+            }
+            
+            .card-title {
+                font-size: 2em;
+            }
+            
+            .card-container {
+                padding: 0 10px;
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+        
+        .emoji-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: -1;
+        }
+        
+        .emoji {
+            position: absolute;
+            font-size: 20px;
+            animation: fall linear infinite;
+        }
+        
+        @keyframes fall {
+            from {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="emoji-rain" id="emojiRain"></div>
+    
+    <div class="hero-section">
+        <div class="tiktok-container">
+            <p class="tiktok-caption">POV: Your partner celebrating your 1-month "anniversary" 🦎</p>
+            <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@victoria.somero/video/7532344301800410399" data-video-id="7532344301800410399" style="max-width: 605px;min-width: 325px;" > 
+                <section> 
+                    <a target="_blank" title="@victoria.somero" href="https://www.tiktok.com/@victoria.somero?refer=embed">@victoria.somero</a> 
+                    why are they like this 😩 
+                    <a title="fyp" target="_blank" href="https://www.tiktok.com/tag/fyp?refer=embed">#fyp</a> 
+                    <a title="foryou" target="_blank" href="https://www.tiktok.com/tag/foryou?refer=embed">#foryou</a> 
+                    <a title="fypシ" target="_blank" href="https://www.tiktok.com/tag/fyp%E3%82%B7?refer=embed">#fypシ</a> 
+                    <a title="pov" target="_blank" href="https://www.tiktok.com/tag/pov?refer=embed">#pov</a> 
+                    <a target="_blank" title="♬ Lizard - I Green Screen Things" href="https://www.tiktok.com/music/Lizard-7531844864116345630?refer=embed">♬ Lizard - I Green Screen Things</a> 
+                </section> 
+            </blockquote>
+        </div>
+        
+        <div class="fun-facts">
+            <h3>🦎 Fun Monthiversary Facts:</h3>
+            <ul>
+                <li>Monthiversaries were invented by people who can't wait a whole year</li>
+                <li>Studies show 73% of relationships don't survive past the 2-month mark*</li>
+                <li>Disney characters would totally celebrate monthiversaries</li>
+                <li>Your friends secretly judge you for this, but we support it!</li>
+                <li>*This statistic is completely made up, just like monthiversaries</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="card-container">
+        <div class="card-preview">
+            <div class="card-content">
+                <div class="card-title">Happy Month-iversary!</div>
+                <div class="hearts">🦎 🦎 🦎</div>
+                <div class="card-message">Wow it has been a month already, from meeting the auntie at T&T to now - I am truly really lucky to be with you and wake up next to you. I hope there are infinite months to come and like I said about the necklace I got you - I will to be here as long as you want me to be. Apologies for the quick website mockup ❤️</div>
+                <div class="card-signature">Love, Lizard Lizard Lizard - Kanghai Chen</div>
+            </div>
+        </div>
+        
+        <div class="disclaimer">
+            <strong>⚠️ Disclaimer:</strong> This website is for entertainment purposes only. We are not responsible for eye-rolls, broken friendships, or your partner's realization that you're a little extra. Use responsibly! 🦎
+        </div>
+    </div>
+
+    <script>
+        // Real-time preview updates
+        document.getElementById('cardTitle').addEventListener('input', function() {
+            document.getElementById('previewTitle').textContent = this.value || 'Happy Month-iversary!';
+        });
+        
+        document.getElementById('cardMessage').addEventListener('input', function() {
+            document.getElementById('previewMessage').textContent = this.value || 'Your message will appear here...';
+        });
+        
+        document.getElementById('cardSignature').addEventListener('input', function() {
+            document.getElementById('previewSignature').textContent = this.value || 'Your signature';
+        });
+        
+        // Background image upload
+        function updateBackground(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const cardPreview = document.getElementById('cardPreview');
+                    cardPreview.style.backgroundImage = `url(${e.target.result})`;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        // Enhanced emoji rain with lizards and hearts
+        function createEmojiRain() {
+            const emojiRain = document.getElementById('emojiRain');
+            const emojis = ['🦎', '💕', '❤️', '🎭', '🎪', '🌟', '💀', '🎨', '💖', '😂', '🤡', '👑'];
+            
+            function createEmoji() {
+                const emoji = document.createElement('div');
+                emoji.className = 'emoji';
+                emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                emoji.style.left = Math.random() * 100 + '%';
+                emoji.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                emoji.style.opacity = Math.random();
+                
+                emojiRain.appendChild(emoji);
+                
+                setTimeout(() => {
+                    emoji.remove();
+                }, 5000);
+            }
+            
+            setInterval(createEmoji, 600);
+        }
+        
+        // Start emoji rain
+        createEmojiRain();
+        
+        // Add fun interactions
+        document.addEventListener('DOMContentLoaded', function() {
+            const card = document.querySelector('.card-preview');
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(1.05) rotate(1deg)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1) rotate(0deg)';
+                }, 200);
+            });
+            
+            // Random encouraging messages
+            const encouragements = [
+                "You're doing amazing, sweetie! 🦎",
+                "This is peak romance right here! 💕",
+                "Your partner is so lucky! (probably) 🎭",
+                "Shakespeare could never! 👑"
+            ];
+            
+            setInterval(() => {
+                const randomMsg = encouragements[Math.floor(Math.random() * encouragements.length)];
+                console.log(randomMsg);
+            }, 30000);
+        });
+    </script>
+</body>
+</html>
